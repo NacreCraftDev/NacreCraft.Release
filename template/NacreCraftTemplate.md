@@ -23,6 +23,7 @@ pit template example <api id>  pull one example file into the current directory
 | `NacreCraft.ModApi.Network` | `NcNetworking` / `NcChannel` for custom payload channels. |
 | `NacreCraft.ModApi.Pack` | `NcModPacks` for data and resource packs contributed by a mod. |
 | `NacreCraft.ModApi.Extension` | `[Inject]` and `[Mixin]` attributes. Rules name kernel types and methods directly, which is more powerful and more fragile. |
+| `NacreCraft.ModLoader.Api` | `NcLoader` for loader state and `IModContainer`; the `INc*Initializer` interfaces are the entrypoints. |
 
 ## Handles
 
@@ -115,6 +116,26 @@ the pack repository scans. Enable state and priority live in
 `config/nacrecraft-modapi/mod_packs.json`, so a server owner can turn a pack off
 without rebuilding the mod.
 
+## Loader API
+
+`NacreCraft.ModLoader.Api.NcLoader` reads the loader state a mod can rely on without
+holding another mod's assembly: the environment side, the mods folder, the version a
+manifest requires as `nc-loader`, the load order, and a container per mod.
+
+```csharp
+using NacreCraft.ModLoader.Api;
+
+if (NcLoader.IsModLoaded("other-mod"))
+{
+    var container = NcLoader.GetModContainer("other-mod");
+    var version = container?.Metadata.Version;
+}
+```
+
+The four `INc*Initializer` interfaces are the entrypoints a manifest lists under
+`entrypoints`; `preLaunch` and `main` run before the kernel starts, while the client
+and server phases run once the kernel reaches its anchor through the loader API.
+
 ## Common calls
 
 Open this panel from inside a mod project and every call below that your code
@@ -145,6 +166,9 @@ at all. Hover a highlighted name to see the reason.
 | `NcNetworking.Register` | create a custom payload channel |
 | `NcChannel.SendToServer` | send a payload from the client |
 | `NcModPacks.Register` | contribute an embedded data pack |
+| `NcLoader.IsModLoaded` | whether another mod is present and running |
+| `NcLoader.GetAllMods` | every mod with its metadata and status |
+| `NcLoader.GetLoadOrder` | the topological load order, dependencies first |
 | `ServerEvents.Tick` | runs every server tick |
 | `ServerEvents.PlayerJoin` | a player finished joining |
 | `ServerEvents.BlockBroken` | a block was actually replaced |

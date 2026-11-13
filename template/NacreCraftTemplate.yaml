@@ -17,7 +17,7 @@ document: NacreCraftTemplate.md
 # An entry without a members list accepts any member.
 grade:
   prefixes: [Nc]
-  types: [ServerEvents, ClientEvents, NetworkEvents]
+  types: [ServerEvents, ClientEvents, NetworkEvents, INcPreLaunchInitializer, INcModInitializer, INcClientModInitializer, INcServerModInitializer]
 
 # The apis list is the authoritative api surface. Keep it complete: an api that
 # works but is not declared here still shows up as unknown.
@@ -241,3 +241,24 @@ apis:
     summary: The kernel-unrecognized command line tokens.
     template: examples/NcStartup.cs
     members: [Arguments]
+  - id: NacreCraft.ModLoader.Api.NcLoader
+    title: Loader API
+    summary: Read the loader state and drive the later entrypoint phases from a mod.
+    template: examples/NcLoader.cs
+    members: [Environment, ModsFolder, LoaderVersion, IsDevelopmentEnvironment, IsModLoaded, GetAllMods, GetModContainer, GetLoadOrder, InvokeEntrypoints]
+  - id: NacreCraft.ModLoader.Api.INcPreLaunchInitializer
+    title: Pre-launch entrypoint
+    summary: Runs once for every mod before the kernel starts.
+    members: [OnPreLaunch]
+  - id: NacreCraft.ModLoader.Api.INcModInitializer
+    title: Main entrypoint
+    summary: Runs once for every mod after all mods are prepared.
+    members: [OnInitialize]
+  - id: NacreCraft.ModLoader.Api.INcClientModInitializer
+    title: Client entrypoint
+    summary: Runs on the client when the kernel reaches its client anchor.
+    members: [OnInitializeClient]
+  - id: NacreCraft.ModLoader.Api.INcServerModInitializer
+    title: Server entrypoint
+    summary: Runs on the server when the kernel reaches its server anchor.
+    members: [OnInitializeServer]
