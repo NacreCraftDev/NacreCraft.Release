@@ -35,7 +35,7 @@ operations take the level handle plus `x y z`.
 ## Content registration
 
 `NcContent.Register` fires once, after vanilla content and before the registries
-freeze. Subscribe from `Init`; the callback runs on both the server and the client.
+freeze. Subscribe from `OnInitialize`; the callback runs on both the server and the client.
 
 ```csharp
 using NacreCraft.ModApi.Content;
@@ -81,12 +81,12 @@ var storage = lookup.Find(level, pos, null);
 
 Registration is an init-time action; a duplicate registration throws. A provider
 returning `null` means "this one does not expose the service", not an error.
-Lookups do not touch kernel code, so they work in `Init` and in callbacks alike.
+Lookups do not touch kernel code, so they work in `OnInitialize` and in callbacks alike.
 
 ## Network channels
 
 `NcNetworking.Register` creates a channel keyed by a `namespace:path` id. Register it in
-`Init` on both sides; the same id must be registered on each side. Payloads are raw
+`OnInitialize` on both sides; the same id must be registered on each side. Payloads are raw
 bytes, the mod owns their format.
 
 ```csharp
