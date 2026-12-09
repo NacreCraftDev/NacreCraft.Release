@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "NacreCraft.Pit/2.0.0": {
+      "NacreCraft.Pit/3.0.0": {
         "dependencies": {
           "Acornima": "1.7.0",
           "ICSharpCode.Decompiler": "11.1.0.9782",
@@ -441,7 +441,7 @@
     }
   },
   "libraries": {
-    "NacreCraft.Pit/2.0.0": {
+    "NacreCraft.Pit/3.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
