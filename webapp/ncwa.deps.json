@@ -6,10 +6,10 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v11.0": {
-      "ncwa/0.9.1": {
+      "ncwa/0.9.3": {
         "dependencies": {
-          "NacreCraft.WebApp.Core": "0.9.1",
-          "NacreCraft.WebApp.Core.Reference": "0.9.1.0"
+          "NacreCraft.WebApp.Core": "0.9.3",
+          "NacreCraft.WebApp.Core.Reference": "0.9.3.0"
         },
         "runtime": {
           "ncwa.dll": {}
@@ -50,7 +50,7 @@
           }
         }
       },
-      "NacreCraft.WebApp.Core/0.9.1": {
+      "NacreCraft.WebApp.Core/0.9.3": {
         "dependencies": {
           "KeySharp": "1.0.5"
         },
@@ -60,18 +60,18 @@
           }
         }
       },
-      "NacreCraft.WebApp.Core.Reference/0.9.1.0": {
+      "NacreCraft.WebApp.Core.Reference/0.9.3.0": {
         "runtime": {
           "NacreCraft.WebApp.Core.dll": {
-            "assemblyVersion": "0.9.1.0",
-            "fileVersion": "0.9.1.0"
+            "assemblyVersion": "0.9.3.0",
+            "fileVersion": "0.9.3.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "ncwa/0.9.1": {
+    "ncwa/0.9.3": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -83,12 +83,12 @@
       "path": "keysharp/1.0.5",
       "hashPath": "keysharp.1.0.5.nupkg.sha512"
     },
-    "NacreCraft.WebApp.Core/0.9.1": {
+    "NacreCraft.WebApp.Core/0.9.3": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "NacreCraft.WebApp.Core.Reference/0.9.1.0": {
+    "NacreCraft.WebApp.Core.Reference/0.9.3.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

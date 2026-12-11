@@ -9,6 +9,7 @@
       "NacreCraft.Client/0.1.0": {
         "dependencies": {
           "DnsClient": "1.8.0",
+          "NVorbis": "0.10.5",
           "NacreCraft.Game": "0.1.0",
           "Silk.NET.Input": "2.23.0",
           "Silk.NET.OpenAL": "2.23.0",
@@ -218,6 +219,15 @@
             "assemblyVersion": "1.0.10.0",
             "fileVersion": "1.0.10.0",
             "localPath": "NativeLibraryLoader.dll"
+          }
+        }
+      },
+      "NVorbis/0.10.5": {
+        "runtime": {
+          "lib/netstandard2.0/NVorbis.dll": {
+            "assemblyVersion": "0.10.5.0",
+            "fileVersion": "0.10.5.0",
+            "localPath": "NVorbis.dll"
           }
         }
       },
@@ -949,6 +959,13 @@
       "sha512": "sha512-CX6y+nT8EQNdcOq/8nQJ+kKyQDTv+p6Z65n1nFoNvmvWfMlTcmScvabJUY0idMrEXhTJVmSY2L6fsQ7KX6pzLQ==",
       "path": "nativelibraryloader/1.0.10",
       "hashPath": "nativelibraryloader.1.0.10.nupkg.sha512"
+    },
+    "NVorbis/0.10.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-o+IptCG4Avze39HrGeztC+xIp6fOOwGVAwkoa1J++4Ji1WmZ+KIKlFl5wsgxsXqBkmdpfs/vFSUproiLKYa2bw==",
+      "path": "nvorbis/0.10.5",
+      "hashPath": "nvorbis.0.10.5.nupkg.sha512"
     },
     "SharpDX/4.0.1": {
       "type": "package",
